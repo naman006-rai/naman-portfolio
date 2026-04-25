@@ -1,5 +1,6 @@
-# Naman portfolio — deploy to GitHub Pages on push to main.
-# Repo: Settings → Pages → Build and deployment → Source: GitHub Actions
+# Naman portfolio — GitHub Pages (static site)
+# Settings → Pages → Source: GitHub Actions
+# See: https://github.com/actions/starter-workflows/blob/main/pages/static.yml
 name: Naman portfolio — GitHub Pages
 
 on:
@@ -14,7 +15,7 @@ permissions:
 
 concurrency:
   group: "pages"
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -26,11 +27,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: "."
 
-      - name: Deploy
+      - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
