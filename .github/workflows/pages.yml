@@ -1,6 +1,9 @@
 # Naman portfolio — GitHub Pages (static site)
-# Settings → Pages → Source: GitHub Actions
-# See: https://github.com/actions/starter-workflows/blob/main/pages/static.yml
+#
+# One-time: https://github.com/naman006-rai/naman-portfolio/settings/pages
+# → Build and deployment → Source → GitHub Actions (required or deploy API returns 404)
+#
+# Optional: actions/configure-pages can be added after Pages is enabled (metadata only).
 name: Naman portfolio — GitHub Pages
 
 on:
@@ -26,9 +29,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
